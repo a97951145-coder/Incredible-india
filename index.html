@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- SEO Meta Tags -->
+<title>Incredible India — Culture & Heritage</title>
+<meta name="description" content="Explore India's rich culture, heritage, festivals, cuisine, and monuments. A tribute to 5000 years of civilisation.">
+<meta name="keywords" content="India, Indian culture, heritage, festivals, Taj Mahal, Diwali, Holi, cuisine, monuments, traditions">
+<meta name="author" content="Harshit Dubey">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph (for GitHub social preview & sharing) -->
+<meta property="og:title" content="Incredible India — Culture & Heritage">
+<meta property="og:description" content="A stunning tribute to India's 5000 years of civilisation, culture, festivals, cuisine and wonders.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&q=80">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Incredible India — Culture & Heritage">
+<meta name="twitter:description" content="A stunning tribute to India's 5000 years of civilisation, culture, festivals, cuisine and wonders.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1200&q=80">
+
+<!-- Favicon (Indian flag emoji as SVG favicon) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇮🇳</text></svg>">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=Cinzel:wght@400;600;900&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   ROOT & RESET
+════════════════════════════════════════ */
+:root {
+  --saffron: #E8571A;
+  --gold: #C9920A;
+  --gold-light: #F5C842;
+  --deep: #0C0A08;
+  --dark: #141210;
+  --mid: #1E1A16;
+  --cream: #F5EDD8;
+  --muted: rgba(245,237,216,0.55);
+  --white: #ffffff;
+  --green: #1A6B3C;
+  --teal: #0D7377;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background: var(--deep);
+  color: var(--cream);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom cursor */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s, width 0.3s, height 0.3s, opacity 0.3s;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(249,200,66,0.6);
+  border-radius: 50%;
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: all 0.18s ease;
+}
+
+/* ════════════════════════════════════════
+   NAV
+════════════════════════════════════════ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.4rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(12,10,8,0.95), transparent);
+  transition: background 0.4s;
+}
+nav.scrolled { background: rgba(12,10,8,0.97); backdrop-filter: blur(12px); }
+
+.nav-logo {
+  font-family: 'Cinzel', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--gold-light);
+  text-decoration: none;
+}
+
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.78rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(245,237,216,0.65);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: var(--gold-light);
+  transition: width 0.35s ease;
+}
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { width: 100%; }
+
+@media(max-width:700px) { nav { padding: 1.2rem 1.5rem; } .nav-links { display:none; } }
+
+/* ════════════════════════════════════════
+   HERO
+════════════════════════════════════════ */
+.hero {
+  height: 100vh; min-height: 700px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute; inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1800&q=80');
+  background-size: cover; background-position: center;
+  transform: scale(1.08);
+  animation: heroZoom 18s ease-out forwards;
+}
+@keyframes heroZoom { to { transform: scale(1); } }
+
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(160deg,
+    rgba(12,10,8,0.75) 0%,
+    rgba(20,10,5,0.55) 40%,
+    rgba(232,87,26,0.12) 80%,
+    rgba(12,10,8,0.90) 100%);
+}
+
+/* Grain texture */
+.grain {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35; pointer-events: none;
+}
+
+.hero-content {
+  position: relative; z-index: 10;
+  text-align: center; padding: 2rem;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 0.7rem;
+  font-size: 0.72rem; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1.8rem;
+  opacity: 0; animation: riseIn 0.9s ease forwards 0.5s;
+}
+.hero-eyebrow::before, .hero-eyebrow::after {
+  content: ''; display: block; width: 40px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.hero-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(4rem, 12vw, 9rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -2px;
+  color: var(--white);
+  text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+  opacity: 0; animation: riseIn 1s ease forwards 0.8s;
+}
+.hero-title .highlight {
+  display: block;
+  background: linear-gradient(135deg, var(--saffron), var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  margin-top: 2rem;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
+  font-weight: 300;
+  color: rgba(245,237,216,0.7);
+  max-width: 560px; margin-left: auto; margin-right: auto;
+  line-height: 1.9;
+  opacity: 0; animation: riseIn 0.9s ease forwards 1.2s;
+}
+
+.hero-cta {
+  display: inline-block; margin-top: 2.5rem;
+  padding: 0.9rem 2.8rem;
+  border: 1px solid rgba(249,200,66,0.5);
+  color: var(--gold-light);
+  font-family: 'Raleway'; font-weight: 600; font-size: 0.8rem;
+  letter-spacing: 3px; text-transform: uppercase; text-decoration: none;
+  position: relative; overflow: hidden;
+  transition: color 0.4s;
+  opacity: 0; animation: riseIn 0.9s ease forwards 1.5s;
+}
+.hero-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  transform: translateX(-101%);
+  transition: transform 0.4s ease;
+  z-index: -1;
+}
+.hero-cta:hover { color: var(--deep); border-color: transparent; }
+.hero-cta:hover::before { transform: translateX(0); }
+
+/* Tricolour bar */
+.tricolour-bar {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 5px;
+  background: linear-gradient(90deg, var(--saffron) 33.33%, white 33.33% 66.66%, var(--green) 66.66%);
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute; bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(245,237,216,0.3); font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase;
+  opacity: 0; animation: riseIn 1s ease forwards 2s;
+}
+.scroll-indicator .line {
+  width: 1px; height: 55px;
+  background: linear-gradient(to bottom, var(--gold-light), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine { 0%,100% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); } }
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════════════════
+   STATS BAND
+════════════════════════════════════════ */
+.stats-band {
+  background: var(--mid);
+  border-top: 1px solid rgba(201,146,10,0.15);
+  border-bottom: 1px solid rgba(201,146,10,0.15);
+  padding: 2.5rem 4rem;
+  display: grid; grid-template-columns: repeat(4,1fr);
+  gap: 1rem;
+}
+@media(max-width:700px) { .stats-band { grid-template-columns: repeat(2,1fr); padding: 2rem 1.5rem; } }
+
+.stat { text-align: center; }
+.stat-num {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: var(--gold-light);
+  font-weight: 600;
+  display: block;
+}
+.stat-label {
+  font-size: 0.72rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); margin-top: 0.3rem;
+}
+
+/* ════════════════════════════════════════
+   SECTION BASE
+════════════════════════════════════════ */
+.section {
+  padding: 7rem 4rem;
+  max-width: 1200px; margin: 0 auto;
+}
+@media(max-width:700px) { .section { padding: 4rem 1.5rem; } }
+
+.label {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  font-size: 0.72rem; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--saffron); margin-bottom: 1rem;
+}
+.label::before {
+  content: ''; display: block; width: 24px; height: 1px;
+  background: var(--saffron);
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+.section-title strong { font-weight: 700; color: var(--gold-light); font-style: italic; }
+
+.body-text {
+  font-size: 1rem; line-height: 1.9; font-weight: 300;
+  color: rgba(245,237,216,0.65);
+  max-width: 640px;
+}
+
+/* ════════════════════════════════════════
+   ABOUT SPLIT
+════════════════════════════════════════ */
+.about-split {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+  padding: 7rem 4rem;
+  max-width: 1200px; margin: 0 auto;
+}
+@media(max-width:800px) { .about-split { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; } }
+
+.about-image-stack { position: relative; height: 520px; }
+.about-img-main {
+  position: absolute; top: 0; left: 0; right: 15%;
+  height: 78%; object-fit: cover; border-radius: 4px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+}
+.about-img-accent {
+  position: absolute; bottom: 0; right: 0; left: 25%;
+  height: 55%; object-fit: cover; border-radius: 4px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  border: 4px solid var(--dark);
+}
+.about-img-badge {
+  position: absolute; top: 50%; left: -18px;
+  transform: translateY(-50%);
+  width: 90px; height: 90px;
+  background: linear-gradient(135deg, var(--saffron), var(--gold));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 1px;
+  text-align: center; color: var(--deep); font-weight: 600;
+  padding: 0.5rem; line-height: 1.3;
+  box-shadow: 0 10px 30px rgba(232,87,26,0.4);
+}
+
+/* ════════════════════════════════════════
+   FULL-BLEED PARALLAX
+════════════════════════════════════════ */
+.parallax-section {
+  height: 60vh; min-height: 400px;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.parallax-bg {
+  position: absolute; inset: -15%;
+  background-size: cover; background-position: center;
+  background-attachment: fixed;
+}
+.parallax-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(12,10,8,0.6), rgba(12,10,8,0.35) 50%, rgba(12,10,8,0.7));
+}
+.parallax-content { position: relative; z-index: 5; text-align: center; padding: 2rem; }
+.parallax-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-style: italic; font-weight: 300;
+  color: var(--white); max-width: 840px;
+  line-height: 1.45; text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+.parallax-attribution {
+  margin-top: 1.2rem;
+  font-size: 0.78rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+/* ════════════════════════════════════════
+   GALLERY GRID
+════════════════════════════════════════ */
+.gallery-section {
+  background: var(--mid);
+  padding: 7rem 4rem;
+}
+@media(max-width:700px) { .gallery-section { padding: 4rem 1.5rem; } }
+.gallery-inner { max-width: 1200px; margin: 0 auto; }
+
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(3, 220px);
+  gap: 12px;
+  margin-top: 3.5rem;
+}
+@media(max-width:900px) { .masonry { grid-template-rows: repeat(4,180px); } }
+@media(max-width:600px) { .masonry { display:flex; flex-direction:column; } .masonry .gitem { height: 240px; } }
+
+.gitem {
+  position: relative; overflow: hidden; border-radius: 3px;
+  cursor: pointer;
+}
+.gitem img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+  filter: brightness(0.85);
+}
+.gitem:hover img { transform: scale(1.07); filter: brightness(1); }
+
+.gitem-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 1.2rem 1rem 0.8rem;
+  background: linear-gradient(transparent, rgba(12,10,8,0.85));
+  font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(245,237,216,0.8);
+  transform: translateY(100%); transition: transform 0.4s ease;
+}
+.gitem:hover .gitem-caption { transform: translateY(0); }
+
+/* grid placement */
+.g1 { grid-column: 1/5;  grid-row: 1/3; }
+.g2 { grid-column: 5/9;  grid-row: 1/2; }
+.g3 { grid-column: 9/13; grid-row: 1/3; }
+.g4 { grid-column: 5/7;  grid-row: 2/4; }
+.g5 { grid-column: 7/9;  grid-row: 2/4; }
+.g6 { grid-column: 1/5;  grid-row: 3/4; }
+.g7 { grid-column: 9/13; grid-row: 3/4; }
+
+/* ════════════════════════════════════════
+   CULTURE CARDS
+════════════════════════════════════════ */
+.cards-bg { background: var(--deep); }
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 1.5px;
+  margin-top: 4rem;
+  border: 1.5px solid rgba(201,146,10,0.12);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.culture-card {
+  background: var(--mid);
+  padding: 2.5rem 2rem;
+  position: relative; overflow: hidden;
+  transition: background 0.4s;
+}
+.culture-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, var(--saffron), var(--gold-light));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.culture-card:hover::before { transform: scaleX(1); }
+.culture-card:hover { background: rgba(30,26,22,0.98); }
+
+.card-icon-wrap {
+  width: 54px; height: 54px; border-radius: 50%;
+  border: 1px solid rgba(201,146,10,0.3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1.5rem;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.culture-card:hover .card-icon-wrap {
+  border-color: var(--gold);
+  box-shadow: 0 0 20px rgba(201,146,10,0.25);
+}
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem; font-weight: 600;
+  color: var(--cream); margin-bottom: 0.7rem;
+}
+.card-desc { font-size: 0.88rem; line-height: 1.8; color: var(--muted); }
+
+/* ════════════════════════════════════════
+   FESTIVALS SECTION
+════════════════════════════════════════ */
+.fest-section { background: var(--mid); }
+.fest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+.fest-card {
+  border-radius: 6px; overflow: hidden; position: relative;
+  height: 340px;
+  transition: transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94), box-shadow 0.5s;
+}
+.fest-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
+.fest-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.7s ease;
+  filter: brightness(0.7);
+}
+.fest-card:hover img { transform: scale(1.08); filter: brightness(0.85); }
+.fest-card-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(12,10,8,0.95) 0%, rgba(12,10,8,0.2) 60%, transparent 100%);
+}
+.fest-card-body {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 1.8rem 1.5rem;
+}
+.fest-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1.2rem; letter-spacing: 1px;
+  color: var(--cream); margin-bottom: 0.4rem;
+}
+.fest-desc { font-size: 0.82rem; line-height: 1.7; color: var(--muted); }
+.fest-badge {
+  display: inline-block; margin-top: 0.8rem;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid rgba(201,146,10,0.4);
+  border-radius: 50px;
+  font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+/* ════════════════════════════════════════
+   MONUMENTS
+════════════════════════════════════════ */
+.monuments-section { background: var(--deep); }
+.monuments-scroll {
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+@media(max-width:900px) { .monuments-scroll { grid-template-columns: repeat(2,1fr); } }
+@media(max-width:500px) { .monuments-scroll { grid-template-columns: 1fr; } }
+
+.monument-card {
+  position: relative; overflow: hidden; border-radius: 4px;
+  height: 380px;
+}
+.monument-card img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.7s ease;
+  filter: brightness(0.65) saturate(0.9);
+}
+.monument-card:hover img { transform: scale(1.1); filter: brightness(0.85) saturate(1.1); }
+.monument-card-gradient {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top,
+    rgba(12,10,8,1) 0%, rgba(12,10,8,0.4) 50%, transparent 100%);
+  transition: opacity 0.4s;
+}
+.monument-card:hover .monument-card-gradient { opacity: 0.7; }
+.monument-info {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 1.5rem 1.2rem;
+}
+.monument-name {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem; letter-spacing: 1px; color: var(--cream);
+  margin-bottom: 0.25rem;
+}
+.monument-loc { font-size: 0.75rem; color: var(--gold-light); letter-spacing: 1px; }
+
+/* ════════════════════════════════════════
+   CUISINE SECTION
+════════════════════════════════════════ */
+.cuisine-section { background: var(--mid); padding: 7rem 4rem; }
+@media(max-width:700px) { .cuisine-section { padding: 4rem 1.5rem; } }
+.cuisine-inner { max-width: 1200px; margin: 0 auto; }
+
+.cuisine-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5px;
+  border: 1.5px solid rgba(201,146,10,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 3.5rem;
+}
+@media(max-width:700px) { .cuisine-grid { grid-template-columns: 1fr; } }
+
+.cuisine-item {
+  display: flex; gap: 1.5rem; align-items: flex-start;
+  padding: 2.2rem 2rem;
+  background: var(--dark);
+  transition: background 0.3s;
+}
+.cuisine-item:hover { background: rgba(30,26,22,0.98); }
+
+.cuisine-img-wrap {
+  width: 80px; height: 80px; border-radius: 50%;
+  overflow: hidden; flex-shrink: 0;
+  border: 2px solid rgba(201,146,10,0.3);
+}
+.cuisine-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.cuisine-text h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-weight: 600;
+  color: var(--cream); margin-bottom: 0.4rem;
+}
+.cuisine-text p { font-size: 0.85rem; line-height: 1.75; color: var(--muted); }
+
+/* ════════════════════════════════════════
+   LANGUAGE BAND
+════════════════════════════════════════ */
+.lang-band {
+  background: linear-gradient(135deg, var(--saffron) 0%, #8B1A00 100%);
+  padding: 4rem 4rem;
+  overflow: hidden; position: relative;
+}
+.lang-band::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.lang-inner { max-width:1200px; margin: 0 auto; position: relative; }
+.lang-band .label { color: rgba(255,255,255,0.7); }
+.lang-band .label::before { background: rgba(255,255,255,0.7); }
+.lang-band .section-title { color: white; }
+.lang-ticker {
+  display: flex; gap: 3rem; margin-top: 2.5rem;
+  overflow: hidden;
+}
+.lang-scroll {
+  display: flex; gap: 3rem;
+  animation: tickerScroll 25s linear infinite;
+  white-space: nowrap;
+}
+.lang-scroll span {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-style: italic; color: rgba(255,255,255,0.8);
+  flex-shrink: 0;
+}
+.lang-scroll span.sep { color: rgba(255,255,255,0.3); font-style: normal; }
+@keyframes tickerScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ════════════════════════════════════════
+   DEVELOPER SECTION
+════════════════════════════════════════ */
+footer {
+  background: var(--deep);
+  border-top: 1px solid rgba(201,146,10,0.15);
+  position: relative; overflow: hidden;
+  padding: 0 0 3rem;
+}
+
+.footer-tricolour {
+  height: 4px;
+  background: linear-gradient(90deg, var(--saffron) 33.33%, white 33.33% 66.66%, var(--green) 66.66%);
+}
+
+.dev-section {
+  padding: 6rem 4rem 4rem;
+  max-width: 1100px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr auto;
+  gap: 4rem; align-items: center;
+}
+@media(max-width:700px) { .dev-section { grid-template-columns: 1fr; padding: 4rem 1.5rem; text-align:center; } }
+
+.dev-text .label { color: var(--gold-light); }
+.dev-text .label::before { background: var(--gold-light); }
+
+.dev-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--cream) 40%, var(--gold-light));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.dev-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem; font-style: italic; font-weight: 300;
+  color: rgba(245,237,216,0.55);
+  margin-bottom: 1.8rem;
+}
+
+.dev-meta-badges { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+.meta-badge {
+  padding: 0.5rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+}
+.meta-badge.age { background: rgba(232,87,26,0.15); border: 1px solid rgba(232,87,26,0.4); color: var(--saffron); }
+.meta-badge.role { background: rgba(201,146,10,0.15); border: 1px solid rgba(201,146,10,0.4); color: var(--gold-light); }
+.meta-badge.passion { background: rgba(13,115,119,0.15); border: 1px solid rgba(13,115,119,0.4); color: #4ecdc4; }
+
+.dev-about {
+  margin-top: 1.5rem;
+  font-size: 0.92rem; line-height: 1.9; font-weight: 300;
+  color: rgba(245,237,216,0.5);
+  max-width: 480px;
+}
+
+.dev-card-visual {
+  width: 220px; height: 270px;
+  border-radius: 12px; overflow: hidden;
+  position: relative;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(201,146,10,0.2);
+}
+.dev-card-visual img { width:100%; height:100%; object-fit:cover; filter: brightness(0.85); }
+.dev-card-visual::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(12,10,8,0.6), transparent 60%);
+}
+.dev-card-inner-label {
+  position: absolute; bottom: 1rem; left: 0; right: 0;
+  text-align: center; z-index: 2;
+  font-family: 'Cinzel', serif;
+  font-size: 0.75rem; letter-spacing: 2px;
+  color: var(--gold-light);
+}
+@media(max-width:700px) { .dev-card-visual { display:none; } }
+
+/* glow orb */
+footer::before {
+  content: '';
+  position: absolute; top: 20%; right: -10%;
+  width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,87,26,0.06), transparent 70%);
+  pointer-events: none;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(245,237,216,0.15);
+  padding: 0 2rem;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  padding-top: 2rem; margin-top: 2rem;
+}
+
+/* ════════════════════════════════════════
+   SCROLL REVEAL
+════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal-delay-5 { transition-delay: 0.5s; }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">INDIA</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#culture">Culture</a></li>
+    <li><a href="#festivals">Festivals</a></li>
+    <li><a href="#cuisine">Cuisine</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="grain"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Discover the Subcontinent</p>
+    <h1 class="hero-title">
+      Incredible
+      <span class="highlight">India</span>
+    </h1>
+    <p class="hero-sub">A civilisation five millennia old — where every colour tells a story, every festival is a prayer, and every corner holds a wonder.</p>
+    <a href="#about" class="hero-cta">Begin the Journey</a>
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="line"></div>
+  </div>
+  <div class="tricolour-bar"></div>
+</section>
+
+<!-- STATS BAND -->
+<div class="stats-band reveal">
+  <div class="stat"><span class="stat-num">5,000+</span><span class="stat-label">Years of Civilisation</span></div>
+  <div class="stat"><span class="stat-num">22</span><span class="stat-label">Official Languages</span></div>
+  <div class="stat"><span class="stat-num">38</span><span class="stat-label">UNESCO World Heritage Sites</span></div>
+  <div class="stat"><span class="stat-num">1.4B</span><span class="stat-label">People & Cultures</span></div>
+</div>
+
+<!-- ABOUT -->
+<div id="about">
+  <div class="about-split">
+    <div class="about-image-stack reveal">
+      <img class="about-img-main" src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800&q=80" alt="India Gate, Delhi">
+      <img class="about-img-accent" src="https://images.unsplash.com/photo-1598091383021-15ddea10925d?w=600&q=80" alt="Indian culture">
+      <div class="about-img-badge">5000<br>Years<br>of History</div>
+    </div>
+    <div class="reveal reveal-delay-2">
+      <p class="label">The Land & Its Soul</p>
+      <h2 class="section-title">Where Civilisation <strong>First Bloomed</strong></h2>
+      <p class="body-text">India is not merely a country — it is an entire universe compressed into one land. From the Himalayas in the north to the tropical backwaters of Kerala, from the Thar Desert to the Bay of Bengal, India's geography is as staggering as its spirit.</p>
+      <br>
+      <p class="body-text">The birthplace of four major world religions, the land that gave humanity yoga, mathematics, astronomy, and the concept of zero — India has been shaping the world long before the world noticed.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PARALLAX 1 — TAJ MAHAL -->
+<div class="parallax-section">
+  <div class="parallax-bg" style="background-image:url('https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1800&q=80');"></div>
+  <div class="parallax-overlay"></div>
+  <div class="parallax-content">
+    <p class="parallax-quote">"The Taj Mahal rises above the banks of the river like a solitary tear suspended on the cheek of time."</p>
+    <p class="parallax-attribution">— Rabindranath Tagore</p>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery" class="gallery-section">
+  <div class="gallery-inner">
+    <p class="label reveal">Landscapes & Wonders</p>
+    <h2 class="section-title reveal reveal-delay-1">A Visual <strong>Journey</strong><br>Through India</h2>
+    <div class="masonry">
+      <div class="gitem g1">
+        <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?w=900&q=80" alt="Varanasi Ghats">
+        <div class="gitem-caption">Varanasi Ghats</div>
+      </div>
+      <div class="gitem g2">
+        <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=900&q=80" alt="Taj Mahal">
+        <div class="gitem-caption">Taj Mahal, Agra</div>
+      </div>
+      <div class="gitem g3">
+        <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=900&q=80" alt="Kerala Backwaters">
+        <div class="gitem-caption">Kerala Backwaters</div>
+      </div>
+      <div class="gitem g4">
+        <img src="https://images.unsplash.com/photo-1623593419832-f61b93bd2596?w=600&q=80" alt="Holi Festival">
+        <div class="gitem-caption">Holi Festival</div>
+      </div>
+      <div class="gitem g5">
+        <img src="https://images.unsplash.com/photo-1567448400815-d32e2a7f2e7e?w=600&q=80" alt="Indian Spices">
+        <div class="gitem-caption">Spice Markets</div>
+      </div>
+      <div class="gitem g6">
+        <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?w=900&q=80" alt="Jaipur">
+        <div class="gitem-caption">Pink City, Jaipur</div>
+      </div>
+      <div class="gitem g7">
+        <img src="https://images.unsplash.com/photo-1580889240949-c3d9ebf3a4b7?w=900&q=80" alt="Ladakh">
+        <div class="gitem-caption">Ladakh Highlands</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CULTURE CARDS -->
+<div id="culture" class="cards-bg">
+  <div class="section">
+    <p class="label reveal">Pillars of Identity</p>
+    <h2 class="section-title reveal reveal-delay-1">The <strong>Cultural Wealth</strong><br>of a Billion Souls</h2>
+    <div class="cards-grid">
+      <div class="culture-card reveal">
+        <div class="card-icon-wrap">🎭</div>
+        <h3 class="card-title">Classical Dance</h3>
+        <p class="card-desc">Bharatanatyam, Kathak, Odissi — ancient languages of the body expressing the divine through gesture, rhythm, and expression.</p>
+      </div>
+      <div class="culture-card reveal reveal-delay-1">
+        <div class="card-icon-wrap">🏛️</div>
+        <h3 class="card-title">Architecture</h3>
+        <p class="card-desc">From Mughal grandeur to Dravidian temple towers, India's architectural legacy is a conversation between earth and heaven.</p>
+      </div>
+      <div class="culture-card reveal reveal-delay-2">
+        <div class="card-icon-wrap">📿</div>
+        <h3 class="card-title">Spirituality</h3>
+        <p class="card-desc">The birthplace of Hinduism, Buddhism, Jainism & Sikhism — India's spiritual traditions have guided billions across millennia.</p>
+      </div>
+      <div class="culture-card reveal reveal-delay-3">
+        <div class="card-icon-wrap">🎶</div>
+        <h3 class="card-title">Classical Music</h3>
+        <p class="card-desc">Hindustani and Carnatic traditions — ragas that carry the emotion of an entire season, dawn, or heartbreak in a single note.</p>
+      </div>
+      <div class="culture-card reveal reveal-delay-4">
+        <div class="card-icon-wrap">🧵</div>
+        <h3 class="card-title">Textiles & Craft</h3>
+        <p class="card-desc">Banarasi silk, Pashmina, Kanjivaram sarees — woven poetry passed from master weavers to the next generation.</p>
+      </div>
+      <div class="culture-card reveal reveal-delay-5">
+        <div class="card-icon-wrap">📜</div>
+        <h3 class="card-title">Philosophy & Yoga</h3>
+        <p class="card-desc">Vedas, Upanishads, the Bhagavad Gita — and a physical and spiritual practice that the entire world now follows.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FESTIVALS -->
+<div id="festivals" class="fest-section">
+  <div class="section">
+    <p class="label reveal">A Year of Celebrations</p>
+    <h2 class="section-title reveal reveal-delay-1">Festivals That <strong>Paint the Sky</strong></h2>
+    <p class="body-text reveal reveal-delay-2">India celebrates a festival almost every day of the year — each one a window into a community's soul, its history, its devotion, and its joy.</p>
+    <div class="fest-grid">
+      <div class="fest-card reveal">
+        <img src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=800&q=80" alt="Diwali">
+        <div class="fest-card-overlay"></div>
+        <div class="fest-card-body">
+          <h3 class="fest-name">Diwali</h3>
+          <p class="fest-desc">The Festival of Lights — diyas, fireworks, sweets, and the triumph of light over darkness.</p>
+          <span class="fest-badge">October / November</span>
+        </div>
+      </div>
+      <div class="fest-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1617870952348-7524edfb61d7?w=800&q=80" alt="Holi">
+        <div class="fest-card-overlay"></div>
+        <div class="fest-card-body">
+          <h3 class="fest-name">Holi</h3>
+          <p class="fest-desc">The Festival of Colours — a riot of pigments celebrating spring, love, and new beginnings.</p>
+          <span class="fest-badge">March</span>
+        </div>
+      </div>
+      <div class="fest-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=800&q=80" alt="Festival">
+        <div class="fest-card-overlay"></div>
+        <div class="fest-card-body">
+          <h3 class="fest-name">Navratri</h3>
+          <p class="fest-desc">Nine nights of devotion to Goddess Durga — celebrated with Garba dance across Gujarat and India.</p>
+          <span class="fest-badge">September / October</span>
+        </div>
+      </div>
+      <div class="fest-card reveal reveal-delay-3">
+        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?w=800&q=80" alt="Eid">
+        <div class="fest-card-overlay"></div>
+        <div class="fest-card-body">
+          <h3 class="fest-name">Eid & More</h3>
+          <p class="fest-desc">Eid, Christmas, Pongal, Onam, Baisakhi — India's plural identity shines through its shared celebrations.</p>
+          <span class="fest-badge">Year Round</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MONUMENTS -->
+<div id="monuments" class="monuments-section">
+  <div class="section">
+    <p class="label reveal">Wonders in Stone</p>
+    <h2 class="section-title reveal reveal-delay-1">Monuments That <strong>Outlive Empires</strong></h2>
+    <div class="monuments-scroll">
+      <div class="monument-card reveal">
+        <img src="https://images.unsplash.com/photo-1564507592333-c60657eea523?w=600&q=80" alt="Taj Mahal">
+        <div class="monument-card-gradient"></div>
+        <div class="monument-info"><p class="monument-name">Taj Mahal</p><p class="monument-loc">Agra, Uttar Pradesh</p></div>
+      </div>
+      <div class="monument-card reveal reveal-delay-1">
+        <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600&q=80" alt="India Gate">
+        <div class="monument-card-gradient"></div>
+        <div class="monument-info"><p class="monument-name">India Gate</p><p class="monument-loc">New Delhi</p></div>
+      </div>
+      <div class="monument-card reveal reveal-delay-2">
+        <img src="https://images.unsplash.com/photo-1477587458883-47145ed94245?w=600&q=80" alt="Varanasi">
+        <div class="monument-card-gradient"></div>
+        <div class="monument-info"><p class="monument-name">Kashi Vishwanath</p><p class="monument-loc">Varanasi, UP</p></div>
+      </div>
+      <div class="monument-card reveal reveal-delay-3">
+        <img src="https://images.unsplash.com/photo-1599661046289-e31897846e41?w=600&q=80" alt="Hawa Mahal">
+        <div class="monument-card-gradient"></div>
+        <div class="monument-info"><p class="monument-name">Hawa Mahal</p><p class="monument-loc">Jaipur, Rajasthan</p></div>
+      </div>
+      <div class="monument-card reveal reveal-delay-4">
+        <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600&q=80" alt="South India">
+        <div class="monument-card-gradient"></div>
+        <div class="monument-info"><p class="monument-name">Meenakshi Temple</p><p class="monument-loc">Madurai, Tamil Nadu</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PARALLAX 2 -->
+<div class="parallax-section">
+  <div class="parallax-bg" style="background-image:url('https://images.unsplash.com/photo-1609766857041-ed402ea8069a?w=1800&q=80');"></div>
+  <div class="parallax-overlay"></div>
+  <div class="parallax-content">
+    <p class="parallax-quote">"India is the cradle of the human race, the birthplace of human speech, the mother of history, the grandmother of legend."</p>
+    <p class="parallax-attribution">— Mark Twain</p>
+  </div>
+</div>
+
+<!-- CUISINE -->
+<div id="cuisine" class="cuisine-section">
+  <div class="cuisine-inner">
+    <p class="label reveal">A Feast for the Senses</p>
+    <h2 class="section-title reveal reveal-delay-1">The <strong>Flavours</strong><br>of a Billion Kitchens</h2>
+    <p class="body-text reveal reveal-delay-2">Each region of India has a cuisine so distinct it could belong to a different continent. Spiced, aromatic, colourful, indulgent — Indian food is a universe of taste.</p>
+    <div class="cuisine-grid">
+      <div class="cuisine-item reveal">
+        <div class="cuisine-img-wrap">
+          <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=200&q=80" alt="North Indian">
+        </div>
+        <div class="cuisine-text">
+          <h4>North Indian</h4>
+          <p>Rich gravies, tandoori breads, slow-cooked dals, biryani, and the iconic butter chicken — hearty food for cold winters.</p>
+        </div>
+      </div>
+      <div class="cuisine-item reveal reveal-delay-1">
+        <div class="cuisine-img-wrap">
+          <img src="https://images.unsplash.com/photo-1567198179526-3f7a3e6cbde4?w=200&q=80" alt="South Indian">
+        </div>
+        <div class="cuisine-text">
+          <h4>South Indian</h4>
+          <p>Crispy dosas, steamed idlis, vibrant rasam, coconut-kissed curries — light, wholesome and full of warmth.</p>
+        </div>
+      </div>
+      <div class="cuisine-item reveal reveal-delay-2">
+        <div class="cuisine-img-wrap">
+          <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=200&q=80" alt="Street Food">
+        </div>
+        <div class="cuisine-text">
+          <h4>Street Food</h4>
+          <p>Pani puri, vada pav, chaat, kathi rolls — India's streets are a culinary carnival that never sleeps.</p>
+        </div>
+      </div>
+      <div class="cuisine-item reveal reveal-delay-3">
+        <div class="cuisine-img-wrap">
+          <img src="https://images.unsplash.com/photo-1567448400815-d32e2a7f2e7e?w=200&q=80" alt="Spices">
+        </div>
+        <div class="cuisine-text">
+          <h4>Spices & Sweets</h4>
+          <p>Turmeric, cardamom, saffron — and mithai like rasgulla, gulab jamun, and kheer that feel like a festival.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LANGUAGE TICKER -->
+<div class="lang-band">
+  <div class="lang-inner">
+    <p class="label reveal">Voices of a Nation</p>
+    <h2 class="section-title reveal reveal-delay-1">22 Languages. <strong>One Soul.</strong></h2>
+    <div class="lang-ticker">
+      <div class="lang-scroll">
+        <span>हिन्दी</span><span class="sep">·</span>
+        <span>বাংলা</span><span class="sep">·</span>
+        <span>தமிழ்</span><span class="sep">·</span>
+        <span>తెలుగు</span><span class="sep">·</span>
+        <span>मराठी</span><span class="sep">·</span>
+        <span>ਪੰਜਾਬੀ</span><span class="sep">·</span>
+        <span>ಕನ್ನಡ</span><span class="sep">·</span>
+        <span>മലയാളം</span><span class="sep">·</span>
+        <span>English</span><span class="sep">·</span>
+        <span>ਗੁਜਰਾਤੀ</span><span class="sep">·</span>
+        <!-- duplicate for seamless loop -->
+        <span>हिन्दी</span><span class="sep">·</span>
+        <span>বাংলা</span><span class="sep">·</span>
+        <span>தமிழ்</span><span class="sep">·</span>
+        <span>తెలుగు</span><span class="sep">·</span>
+        <span>मराठी</span><span class="sep">·</span>
+        <span>ਪੰਜਾਬੀ</span><span class="sep">·</span>
+        <span>ಕನ್ನಡ</span><span class="sep">·</span>
+        <span>മലയാളം</span><span class="sep">·</span>
+        <span>English</span><span class="sep">·</span>
+        <span>ਗੁਜਰਾਤੀ</span><span class="sep">·</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER / DEVELOPER -->
+<footer>
+  <div class="footer-tricolour"></div>
+  <div class="dev-section">
+    <div class="dev-text">
+      <p class="label">Crafted With Pride</p>
+      <h2 class="dev-name">Harshit Dubey</h2>
+      <p class="dev-tagline">Building the web, one pixel at a time.</p>
+      <div class="dev-meta-badges">
+        <span class="meta-badge age">16 Years Old</span>
+        <span class="meta-badge role">Web Developer</span>
+        <span class="meta-badge passion">Proud Indian 🇮🇳</span>
+      </div>
+      <p class="dev-about">A young and passionate web developer from India who believes that great design tells a story. This page is a tribute to the incredible country that shaped who I am — its colours, its people, its wisdom.</p>
+    </div>
+    <div class="dev-card-visual">
+      <img src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=400&q=80" alt="India">
+      <div class="dev-card-inner-label">Developer</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 Harshit Dubey &nbsp;·&nbsp; Incredible India &nbsp;·&nbsp; Made with ❤️ in India
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+// ── Cursor
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx=0,my=0, rx=0,ry=0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx+'px';
+  cursor.style.top  = my+'px';
+});
+(function animRing(){
+  rx += (mx-rx)*0.12;
+  ry += (my-ry)*0.12;
+  ring.style.left = rx+'px';
+  ring.style.top  = ry+'px';
+  requestAnimationFrame(animRing);
+})();
+
+document.querySelectorAll('a,button,.culture-card,.fest-card,.monument-card,.gitem').forEach(el => {
+  el.addEventListener('mouseenter', ()=>{ cursor.style.width='20px'; cursor.style.height='20px'; ring.style.width='60px'; ring.style.height='60px'; });
+  el.addEventListener('mouseleave', ()=>{ cursor.style.width='12px'; cursor.style.height='12px'; ring.style.width='36px'; ring.style.height='36px'; });
+});
+
+// ── Nav scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', ()=>{
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Scroll Reveal
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Counter animation
+function animateCounter(el, target, suffix='') {
+  let start = 0;
+  const dur = 1800;
+  const step = timestamp => {
+    if (!step.startTime) step.startTime = timestamp;
+    const progress = Math.min((timestamp - step.startTime)/dur, 1);
+    const eased = 1 - Math.pow(1-progress, 3);
+    const cur = Math.round(eased * target);
+    el.textContent = cur + suffix;
+    if(progress < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+const statsObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting && !e.target.dataset.counted) {
+      e.target.dataset.counted = true;
+      const text = e.target.textContent;
+      if(text.includes('5,000')) animateCounter(e.target, 5000, '+');
+      else if(text.includes('22')) animateCounter(e.target, 22, '');
+      else if(text.includes('38')) animateCounter(e.target, 38, '');
+      else if(text.includes('1.4')) { /* skip */ }
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.stat-num').forEach(el => statsObserver.observe(el));
+
+// ── Subtle parallax on hero bg
+const heroBg = document.querySelector('.hero-bg');
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY;
+  if(heroBg) heroBg.style.transform = `scale(1) translateY(${y*0.25}px)`;
+});
+</script>
+
+</body>
+</html>
